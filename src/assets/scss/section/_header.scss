@@ -1,0 +1,122 @@
+#header{
+    @include position-fixed;
+    z-index: 100;
+    
+    .header_inner{
+        background-color: rgba(116, 99, 99, 0.1);
+        backdrop-filter: blur(5px);
+        padding: 16px;
+        @include flex-between;
+        height: 80px;
+        .logo{
+            
+            a{
+                display: inline-block;
+                font-size: 1rem;
+                text-transform: uppercase;
+                line-height: 0.8;
+                text-align: center;
+                em{
+                    display: block;
+                    font-size: 12px;
+                    text-transform: capitalize;
+                }
+            }
+        }
+        .nav{
+
+            ul{
+                li{
+                    display: inline;
+                    a{
+                        display: inline-block;
+                        font-size: 14;
+                        padding: 14px;
+                        //기준점
+                        position: relative;
+                        //a의 가상요소
+                        &::before{
+                            content: "";
+                            position: absolute;
+                            left: 12px;bottom: 8px;
+                            width: calc(100% - 24px);height: 1px;
+                            background-color: var(--black);
+                            transform: scaleX(0);
+                            transition:  0.3s;
+                        }                                 &:hover::before{
+                            transform: scaleX(1);
+                        }
+
+                    }
+                }
+            }
+            @media (max-width:800px) {
+                display: none;
+
+                
+            }
+            &.show{
+                display: block;
+                ul{
+                    background-color: var(--subBg500);
+                    position: absolute;
+                    top: 80px;
+                    right: 10px;
+                    
+                    li{
+                        display: block;
+                        a{
+                            color: var(--white);
+                            width: 100%;
+                            text-align: right;
+                            padding: 10px 20px;
+                        }
+                    }
+                }
+            }
+            &.show+.m_nav span::before{
+                width: 20px;
+            }
+            &.show+.m_nav span::after{
+                width: 20px;
+            }
+
+        }
+        .m_nav{
+            display: none;
+            width: 40px;
+            height: 20px;
+            cursor: pointer;
+            // background-color: rgba(0, 0, 0, 0.1);
+            @media (max-width:800px) {
+                display: block;
+            }
+            span{
+                display: block;
+                width: 100%;
+                height: 2px;
+                background-color: var(--black);
+                margin-top: 9px;
+                position: relative;
+                &::before{
+                    content: "";
+                    width: 100%;
+                    position: absolute;
+                    bottom: 6px;
+                    left: 0;
+                    height: 2px;
+                    background-color: var(--black);
+                }
+                &::after{
+                    content: "";
+                    width: 100%;
+                    position: absolute;
+                    top: 6px;
+                    right: 0;
+                    height: 2px;
+                    background-color: var(--black);
+                }
+            }
+        }
+    }
+}
